@@ -1,0 +1,24 @@
+{
+  "name": "openstatus-slack",
+  "version": "1.0.0",
+  "description": "A scaffold template for Slack apps",
+  "exports":{
+    ".":  "./app.ts"
+  },
+  "tasks": {
+    "build": "deno compile  --allow-net --allow-env --allow-read --output ./dist/app.js ./app.ts",
+    "start": "deno run build && deno ./dist/app.js",
+    "lint": "deno fmt",
+    "dev": "deno run --allow-net --allow-env --allow-read --allow-sys ./app.ts"
+  },
+  "author": "Openstatus",
+  "license": "MIT",
+
+
+  "imports": {
+    "@seratch/slack-web-api-client": "jsr:@seratch/slack-web-api-client@^1.1.7",
+    "@slack/bolt": "npm:@slack/bolt@4.6.0",
+    "@std/dotenv": "jsr:@std/dotenv@^0.225.5"
+  }
+
+}
